@@ -9,22 +9,22 @@ public class MyAttributeHelper {
 
     public double getAdditionAmount(Collection<AttributeModifier> modifiers) {
         return modifiers.stream()
-                .filter(modifier -> modifier.getOperation().equals(AttributeModifier.Operation.ADDITION))
-                .mapToDouble(AttributeModifier::getAmount)
+                .filter(modifier -> modifier.operation().equals(AttributeModifier.Operation.ADD_VALUE))
+                .mapToDouble(AttributeModifier::amount)
                 .sum();
     }
 
     public double getMultiplyBaseAmount(Collection<AttributeModifier> modifiers) {
         return modifiers.stream()
-                .filter(modifier -> modifier.getOperation().equals(AttributeModifier.Operation.MULTIPLY_BASE))
-                .mapToDouble(AttributeModifier::getAmount)
+                .filter(modifier -> modifier.operation().equals(AttributeModifier.Operation.ADD_MULTIPLIED_BASE))
+                .mapToDouble(AttributeModifier::amount)
                 .sum();
     }
 
     public double getMultiplyTotalAmount(Collection<AttributeModifier> modifiers) {
         return modifiers.stream()
-                .filter(modifier -> modifier.getOperation().equals(AttributeModifier.Operation.MULTIPLY_TOTAL))
-                .mapToDouble(AttributeModifier::getAmount)
+                .filter(modifier -> modifier.operation().equals(AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL))
+                .mapToDouble(AttributeModifier::amount)
                 .map((amount) -> amount + 1)
                 .reduce(1.0F, (a, b) -> a * b);
     }

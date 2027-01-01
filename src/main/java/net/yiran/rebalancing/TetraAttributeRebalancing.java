@@ -1,6 +1,6 @@
 package net.yiran.rebalancing;
 
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.fml.common.Mod;
 
 @Mod(TetraAttributeRebalancing.MODID)
 public class TetraAttributeRebalancing {
